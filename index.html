@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="description" content="Web developer, constantly learning and experiencing new things." />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#ffffff" />
 
     <link rel="canonical" href="https://vpaulo.github.io/" />
+
     <link rel="apple-touch-icon" sizes="180x180" href="/playground/favicons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/playground/favicons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/playground/favicons/favicon-16x16.png" />
@@ -19,53 +19,103 @@
       {
         "imports": {
           "@vp/common": "https://vpaulo.github.io/common/index.js",
-          "@vp/navigation": "https://vpaulo.github.io/navigation/index.js"
+          "@vp/common/": "https://vpaulo.github.io/common/",
+          "@vp/components": "https://vpaulo.github.io/components/index.js",
+          "@vp/components/": "https://vpaulo.github.io/components/"
         }
       }
     </script>
-    <script type="module" crossorigin src="/playground/assets/index-M6RyIbGG.js"></script>
-    <link rel="stylesheet" crossorigin href="/playground/assets/index-Dc023dnC.css">
+    <script type="module" crossorigin src="/playground/assets/index-jds6y9aU.js"></script>
+    <link rel="stylesheet" crossorigin href="/playground/assets/index-D_F34qEn.css">
   </head>
+
   <body>
-    <div id="main">
-      <main class="layout">
-        <section class="workspace">
-          <div class="section-heading">
-            <h2>Application Preview</h2>
-            <span>Host application</span>
+    <div id="app">
+      <header class="top">
+        <div class="brand">
+          <a href="/" aria-label="Home">VR</a>
+          <small>PLAYGROUND</small>
+        </div>
+
+        <div class="header-actions">
+          <div class="header-actions">
+            <input type="checkbox" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark theme" checked />
+
+            <label for="theme-toggle" class="theme-switch">
+              <span class="theme-icon theme-icon-light">☀</span>
+              <span class="theme-switch-track">
+                <span class="theme-switch-thumb"></span>
+              </span>
+              <span class="theme-icon theme-icon-dark">☾</span>
+            </label>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <aside class="sidebar">
+          <details open>
+            <summary><span>Microfrontends</span></summary>
+
+            <nav id="appList" aria-label="Microfrontends">
+              <div class="appitem active" data-i="0"><span>Overview</span></div>
+              <div class="appitem" data-i="1"><span>Commerce</span></div>
+              <div class="appitem" data-i="2"><span>Customer Hub</span></div>
+              <div class="appitem" data-i="3"><span>Content Studio</span></div>
+              <div class="appitem" data-i="4"><span>Help Center</span></div>
+              <div class="appitem" data-i="5"><span>Billing</span></div>
+            </nav>
+          </details>
+
+          <details open>
+            <summary><span>Components</span></summary>
+
+            <nav id="componentList" aria-label="Components">
+              <div class="compitem" data-i="0"><span>Navigation / Header</span></div>
+              <div class="compitem" data-i="1"><span>Product Card</span></div>
+              <div class="compitem" data-i="2"><span>Search Field</span></div>
+              <div class="compitem" data-i="3"><span>Primary Button</span></div>
+              <div class="compitem" data-i="4"><span>Profile Menu</span></div>
+              <div class="compitem" data-i="5"><span>Status Badge</span></div>
+            </nav>
+          </details>
+        </aside>
+
+        <section class="main">
+          <div class="toolbar">
+            <div class="breadcrumb">
+              <span>PLAYGROUND</span>
+              <span class="separator">/</span>
+              <strong id="currentTitle">Overview</strong>
+            </div>
+
+            <div class="devices"></div>
           </div>
 
-          <div class="application">
-            <!-- Independent micro-frontends -->
+          <div class="playground-area">
+            <div class="accordion">
+              <details class="accordion__item">
+                <summary class="accordion__trigger">What is BareUI?</summary>
 
-            <vp-navigation></vp-navigation>
+                <div class="accordion__content">A lightweight, framework-independent UI library.</div>
+              </details>
 
-            <div class="content">
-              <h2>Welcome to the playground</h2>
+              <details class="accordion__item">
+                <summary class="accordion__trigger">Does it require JavaScript?</summary>
 
-              <p>This application is composed of independently developed micro-frontends.</p>
-
+                <div class="accordion__content">Most components work without JavaScript.</div>
+              </details>
             </div>
           </div>
         </section>
 
-        <aside class="sidebar">
-          <section class="panel">
-            <h3>Loaded Components</h3>
-
-            <div id="component-list"></div>
-          </section>
-
-          <section class="panel">
-            <h3>Event Monitor</h3>
-
-            <div id="event-log">
-              <p class="muted">Waiting for events...</p>
-            </div>
-          </section>
-        </aside>
+        <aside class="drawer"></aside>
       </main>
+
+      <footer></footer>
     </div>
+
+
 
   </body>
 </html>
